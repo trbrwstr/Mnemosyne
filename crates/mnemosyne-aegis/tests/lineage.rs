@@ -260,3 +260,26 @@ fn invalid_scope_and_transform_are_rejected() {
     }
     assert_eq!(g.insert(invalid), Err(LineageError::InvalidTransform));
 }
+
+#[test]
+fn impact_follows_every_matching_root_through_joins() {
+    let mut g = graph();
+    g.insert(root("z", false)).unwrap();
+    let mut same_scope = root("z", true);
+    same_scope.id = id("y");
+    g.insert(same_scope).unwrap();
+    let mut other_snapshot = root("z", false);
+    other_snapshot.id = id("other");
+    if let Origin::Source { scope, .. } = &mut other_snapshot.origin {
+        scope.snapshot = "synthetic-v2".into();
+    }
+    g.insert(other_snapshot).unwrap();
+    g.insert(root("unrelated", false)).unwrap();
+    g.insert(derived("b", &["z", "other"], false)).unwrap();
+    g.insert(derived("a", &["y", "b", "z"], false)).unwrap();
+    assert_eq!(
+        g.affected_by_scope(&scope("z")),
+        BTreeSet::from([id("z"), id("y"), id("b"), id("a")])
+    );
+    assert!(g.affected_by_scope(&scope("missing")).is_empty());
+}

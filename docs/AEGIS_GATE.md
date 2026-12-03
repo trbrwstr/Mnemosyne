@@ -6,3 +6,9 @@ Only synthetic local processing is supported. All obligations fail closed until 
 Trust limitations: initial registry/graph, actor label, injected clock, observed digest values and actual execution are trusted; no authenticated actor, independently computed hashes, automatic dependency capture, storage isolation, tamper evidence or cancellation of external work. Cannot ensure callers discard external staged data. Output digest is declared, not verified. No production authorization claims. Future steps: audit and obligation handling, reverse invalidation, verified storage/read capture and Archive integration.
 
 Thirteen synthetic tests cover the declared transform binding and were added for lifecycle, cross-gate transfer, request/digest mismatches, expiry/clock rollback, epoch revocation, privacy and parent checks, retention, ephemeral finish, unsupported contexts and obligations. The Python research manifest test passed locally. Rust tests, formatting and lint checks still require a Rust toolchain. No paid infrastructure or real data.
+
+## Revocation impact
+
+For synthetic maintenance callers, `Gate::revoke_with_impact` returns the new registry epoch and the sorted set of registered artifact IDs affected at that instant. It includes every root matching the policy's exact snapshot and field, plus every direct or indirect dependent. An empty set means the policy was revoked before any matching artifact was registered. A rejected revision returns an error. The existing epoch-only revocation API remains available.
+
+The graph computes this report on demand in depth order over its bounded in-memory nodes. The report describes declared dependencies and stays local to the caller. Deletion, persistent stale flags and external job cancellation remain open.

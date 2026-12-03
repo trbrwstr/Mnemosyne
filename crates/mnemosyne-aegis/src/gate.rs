@@ -67,6 +67,13 @@ struct Binding {
 pub struct Permit(Binding);
 pub struct Running(Binding);
 
+/// Point-in-time impact of a successful policy revocation in this gate.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct RevocationImpact {
+    pub epoch: u64,
+    pub affected: BTreeSet<ArtifactId>,
+}
+
 /// Owns one synthetic policy and provenance universe. No Clone implementation.
 pub struct Gate {
     owner: Rc<()>,
@@ -96,6 +103,25 @@ impl Gate {
 
     pub fn revoke_policy(&mut self, id: &PolicyId, evidence: String) -> Result<u64, GateError> {
         Ok(self.registry.revoke(id, evidence)?)
+    }
+
+    /// Revoke the policy and identify registered artifacts that use its scope.
+    pub fn revoke_with_impact(
+        &mut self,
+        id: &PolicyId,
+        evidence: String,
+    ) -> Result<RevocationImpact, GateError> {
+        let scope = self
+            .registry
+            .current(id)
+            .ok_or(RegistryError::UnknownPolicy)?
+            .scope
+            .clone();
+        let epoch = self.revoke_policy(id, evidence)?;
+        Ok(RevocationImpact {
+            epoch,
+            affected: self.graph.affected_by_scope(&scope),
+        })
     }
 
     pub fn registry(&self) -> &Registry {

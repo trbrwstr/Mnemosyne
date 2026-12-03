@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/mnemosyne-core", "crates/mnemosyne-cli"]
+members = ["crates/mnemosyne-core", "crates/mnemosyne-cli", "crates/mnemosyne-aegis"]
 resolver = "2"
 
 [workspace.package]

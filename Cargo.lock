@@ -3,6 +3,10 @@
 version = 3
 
 [[package]]
+name = "mnemosyne-aegis"
+version = "0.1.0"
+
+[[package]]
 name = "mnemosyne-cli"
 version = "0.1.0"
 dependencies = [
@@ -12,3 +16,6 @@ dependencies = [
 [[package]]
 name = "mnemosyne-core"
 version = "0.1.0"
+dependencies = [
+ "mnemosyne-aegis",
+]

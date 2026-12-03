@@ -1,4 +1,6 @@
-//! Minimal project identity; analytical services are not implemented.
+//! Project identity and shared policy domain.
+
+pub use mnemosyne_aegis as aegis;
 
 pub const NAME: &str = "Mnemosyne";
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");

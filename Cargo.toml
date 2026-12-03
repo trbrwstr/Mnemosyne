@@ -1,0 +1,10 @@
+[workspace]
+members = ["crates/mnemosyne-core", "crates/mnemosyne-cli"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"

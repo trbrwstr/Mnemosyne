@@ -2,22 +2,29 @@
 
 *Musical cartography through machine intelligence.*
 
-A local-first, provider-independent music information retrieval research platform. Discover and explain musical similarity beyond genre through reproducible signal processing, statistical learning and interactive cartography.
+Local-first, provider-independent music information retrieval (MIR): discover musical relationships beyond genre with reproducible signal processing, statistical learning and interactive cartography.
 
-**Status:** Phase 0, foundation and feasibility. No analytical capabilities are implemented yet.
+**Status:** Phase 0 scaffold. No ingestion, audio analysis, machine learning or graphical interface is implemented.
 
 ## Documentation
-
 - [Master plan](docs/MASTER_PLAN.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Research plan](docs/RESEARCH_PLAN.md)
 - [Licensing register](docs/LICENSING.md)
-- [Roadmap](docs/ROADMAP.md)
 - [Data sources](docs/DATA_SOURCES.md)
+- [Roadmap](docs/ROADMAP.md)
 - [Ethics](docs/ETHICS.md)
 - [Agent instructions](AGENTS.md)
 - [Security](SECURITY.md)
 
-## Development
+## Quick start
+Requires stable Rust with edition 2021 support.
+```sh
+cargo run -p mnemosyne-cli -- --version
+cargo test --workspace --locked
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+```
+Research setup: see [research/README.md](research/README.md).
 
-The proposed production engine is Rust; Python is used for reproducible research. Run `cargo test --workspace` once the foundation is installed. No Spotify API content or private listening records may enter the analytical pipeline or this public repository. Use synthetic fixtures only until sources are approved. No project software license has been selected yet; public visibility does not grant redistribution rights.
+No Spotify API content or private listening records may enter the analytical pipeline or public repository. Use synthetic fixtures until sources are approved. No software license is selected yet; public visibility does not grant reuse rights.

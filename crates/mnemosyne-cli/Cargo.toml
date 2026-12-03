@@ -1,0 +1,15 @@
+[package]
+name = "mnemosyne-cli"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[[bin]]
+name = "mnemosyne"
+path = "src/main.rs"
+
+[dependencies]
+mnemosyne-core = { path = "../mnemosyne-core" }
+
+[lints]
+workspace = true

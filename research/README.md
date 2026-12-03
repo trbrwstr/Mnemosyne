@@ -1,0 +1,2 @@
+# Research laboratory
+Python 3.11+ candidate environment. Create a virtual environment and, after dependency review, install optional analysis/dev extras from pyproject.toml. Versions are not locked yet; lock and audit before real experiments. CI currently uses only the Python standard library to validate TOML and synthetic fixture structure. Do not download data, models or personal exports automatically. Register experiments with dataset manifest, split, seeds, code version and metrics; private runs stay outside Git.

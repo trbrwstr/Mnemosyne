@@ -1,0 +1,13 @@
+[project]
+name = "mnemosyne-research"
+version = "0.1.0"
+description = "Experimental MIR workspace"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+analysis = ["numpy", "pandas", "scikit-learn", "matplotlib", "jupyterlab"]
+dev = ["pytest", "ruff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

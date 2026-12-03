@@ -218,3 +218,19 @@ fn commit_rejects_another_transform_version() {
     );
     assert_eq!(gate.graph().len(), 1);
 }
+
+#[test]
+fn revocation_reports_committed_output_and_preserves_epoch_on_failure() {
+    let (mut gate, req, observed) = setup(false, 100, true);
+    let permit = gate.authorize(req.clone(), 10, 30, &observed).unwrap();
+    let running = gate.start(permit, &req, 11, &observed).unwrap();
+    gate.commit(running, &req, 12, &observed, output(false))
+        .unwrap();
+    let policy = PolicyId::new("synthetic").unwrap();
+    let before = gate.registry().epoch();
+    assert!(gate.revoke_with_impact(&policy, String::new()).is_err());
+    assert_eq!(gate.registry().epoch(), before);
+    let impact = gate.revoke_with_impact(&policy, "withdrawn".into()).unwrap();
+    assert_eq!(impact.epoch, before + 1);
+    assert_eq!(impact.affected, BTreeSet::from([id("source"), id("result")]));
+}

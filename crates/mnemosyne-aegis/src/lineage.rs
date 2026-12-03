@@ -254,6 +254,24 @@ impl Graph {
         })
     }
 
+    /// Find roots in the exact scope and every artifact derived from them.
+    /// Depth strictly increases along each edge, so one ordered pass suffices.
+    pub fn affected_by_scope(&self, scope: &Scope) -> BTreeSet<ArtifactId> {
+        let mut nodes: Vec<_> = self.nodes.values().collect();
+        nodes.sort_unstable_by_key(|node| node.depth);
+        let mut affected = BTreeSet::new();
+        for node in nodes {
+            let matches = match &node.artifact.origin {
+                Origin::Source { scope: source, .. } => source == scope,
+                Origin::Derived { parents, .. } => parents.iter().any(|id| affected.contains(id)),
+            };
+            if matches {
+                affected.insert(node.artifact.id.clone());
+            }
+        }
+        affected
+    }
+
     /// Resolve ancestry before evaluation. An error blocks the request;
     /// callers must not fall back to evaluating a partial input list.
     pub fn evaluate(

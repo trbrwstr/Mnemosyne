@@ -4,5 +4,8 @@ version.workspace = true
 edition.workspace = true
 publish = false
 
+[dependencies]
+mnemosyne-aegis = { path = "../mnemosyne-aegis" }
+
 [lints]
 workspace = true

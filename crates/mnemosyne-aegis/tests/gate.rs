@@ -33,6 +33,7 @@ fn setup(private: bool, expires: u64, retain: bool) -> (Gate, Request, BTreeMap<
         destination: Destination::PrivateStore,
         inputs: BTreeSet::from([id("source")]),
         actor: "synthetic-worker".into(),
+        transform: "synthetic-analysis/v1".into(),
         configuration: digest(3),
     };
     let mut grants = BTreeMap::new();
@@ -70,7 +71,7 @@ fn output(private: bool) -> Artifact {
         private,
         origin: Origin::Derived {
             parents: BTreeSet::from([id("source")]),
-            transform: "synthetic-analysis".into(),
+            transform: "synthetic-analysis/v1".into(),
             configuration: digest(3),
         },
     }
@@ -99,6 +100,7 @@ fn request_changes_are_rejected() {
     let (mut gate, req, observed) = setup(false, 100, true);
     for changed in [
         Request { operation: Operation::Train, ..req.clone() },
+        Request { transform: "synthetic-analysis/v2".into(), ..req.clone() },
         Request { actor: "other".into(), ..req.clone() },
         Request { destination: Destination::EphemeralMemory, ..req.clone() },
         Request { configuration: digest(9), ..req.clone() },
@@ -199,4 +201,20 @@ fn obligations_block_until_handlers_exist() {
     next.obligations.insert(Obligation::Attribution("fictional".into()));
     gate.append_policy(id, next).unwrap();
     assert!(matches!(gate.authorize(req, 10, 30, &observed), Err(GateError::Blocked(Decision::ReviewRequired))));
+}
+
+#[test]
+fn commit_rejects_another_transform_version() {
+    let (mut gate, req, observed) = setup(false, 100, true);
+    let permit = gate.authorize(req.clone(), 10, 30, &observed).unwrap();
+    let running = gate.start(permit, &req, 11, &observed).unwrap();
+    let mut artifact = output(false);
+    if let Origin::Derived { transform, .. } = &mut artifact.origin {
+        *transform = "synthetic-analysis/v2".into();
+    }
+    assert_eq!(
+        gate.commit(running, &req, 12, &observed, artifact),
+        Err(GateError::OutputMismatch)
+    );
+    assert_eq!(gate.graph().len(), 1);
 }

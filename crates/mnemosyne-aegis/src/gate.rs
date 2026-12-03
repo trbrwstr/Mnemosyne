@@ -18,6 +18,8 @@ pub struct Request {
     pub destination: Destination,
     pub inputs: BTreeSet<ArtifactId>,
     pub actor: String,
+    /// Declared transform identifier, including its version when applicable.
+    pub transform: String,
     pub configuration: Digest,
 }
 
@@ -140,6 +142,9 @@ impl Gate {
             || request.actor.trim().is_empty()
             || request.actor.trim() != request.actor
             || request.actor.len() > 256
+            || request.transform.is_empty()
+            || request.transform.trim() != request.transform
+            || request.transform.len() > 256
         {
             return Err(GateError::InvalidRequest);
         }
@@ -262,8 +267,9 @@ impl Gate {
         let ids: Vec<_> = request.inputs.iter().cloned().collect();
         let resolved = self.graph.resolve(&ids)?;
         match &output.origin {
-            Origin::Derived { parents, configuration, .. }
+            Origin::Derived { parents, transform, configuration }
                 if parents == &request.inputs
+                    && transform == &request.transform
                     && configuration == &request.configuration
                     && (!resolved.private || output.private) => {}
             _ => return Err(GateError::OutputMismatch),

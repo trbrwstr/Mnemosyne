@@ -2,6 +2,7 @@
 //! Not an execution gate: registry trust, complete lineage and evidence
 //! verification must be established by later integration.
 
+pub mod lineage;
 pub mod registry;
 
 use std::collections::{BTreeMap, BTreeSet};

@@ -14,6 +14,18 @@ SYN-001 can proceed offline without obtaining external content. Generate at runt
 ## Synthetic specification
 48 deterministic cases: 12 sine tones (110/440/1000 Hz across sample rates 8k/16k/44.1k/48k), 8 silence/DC/impulse cases, 8 amplitude-scaled or clipped signals, 8 harmonic mixtures/chirps, 8 pulse trains with known onset intervals, 4 seeded noise cases. Freeze explicit frequencies, amplitudes, durations, channels, seed and generator version before implementation. Validate RMS for coherent sinusoid A/sqrt(2), frequency peak within one FFT bin, silence handling, clipping, sample count, channel behavior and deterministic regeneration. Pulse intervals are onset test truth, not universal beat/tempo truth. Test malformed WAV, invalid headers, truncation and size limits separately. 40 fictional metadata cases covering duplicates, title aliases, version differences, missing fields, conflicting IDs, Unicode, malformed records and restricted/unknown provenance; include expected accept/reject/review outcomes. Keep fixture truth independent of implementation.
 
+### SYN-001 v1 gain and clipping recipes
+
+The eight one-second mono PCM cases in `research/fixtures/dynamics.py` use the existing 1 kHz tone at zero phase and amplitude 0.5. Apply the listed gain, then clamp to the normalized range [−1, +1]. Generate samples in memory with no seed or quantization.
+
+| Sample rate | Gain | Expected result |
+|---|---:|---|
+| 8 kHz | 0.125, 0.5, 1.5, 2.0 | Unclipped peaks of 0.0625, 0.25, 0.75 and 1.0 |
+| 8 kHz | 2.5, 4.0 | 1000 and 3000 plateau samples per polarity |
+| 16 kHz | 2.5, 4.0 | 3000 and 5000 plateau samples per polarity |
+
+At gain 2.0 the tone reaches full scale without clipping. The clipped cases exceed full scale before limiting. Run `python -m unittest discover -s research/tests -v` from the repository root to verify the reference measurements.
+
 ## MB-001 sampling protocol
 Five recording-era strata: pre-1980, 1980–1999, 2000–2009, 2010–2021, 2022 onward; target 50 unique independently obtained recording IDs per stratum. Use a documented permitted candidate sampling frame; fixed seed, sorted identifiers, one recording per work-family where feasible, artist cap (target 3). Record shortfalls rather than silently substituting or selecting only known AcousticBrainz hits. Use earliest documented release of the recording as era proxy, distinguish unknown dates; no claim of population representativeness. Freeze requested IDs before acoustic lookup. Exclude MusicBrainz community genre/tags/ratings/annotations from CC0 lane. Core database CC0; supplementary data CC BY-NC-SA 3.0; API access terms separate. Sources: https://musicbrainz.org/doc/About/Data_License ; https://musicbrainz.org/doc/MusicBrainz_Database ; https://musicbrainz.org/doc/MusicBrainz_API/Rate_Limiting .
 

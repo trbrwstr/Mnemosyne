@@ -15,7 +15,7 @@ Phase 0 feasibility remains open. The [Aegis gate](AEGIS_GATE.md) implements syn
 | 2 | Recording identity and feature coverage | Measured matching quality, coverage by source and explicit missing-data handling |
 | 3 / v0.2 Cortex | CPU feature extraction and passage measurements | Agreement with synthetic references, reproducible extraction and CPU benchmarks |
 | 4 / v0.3 Cartographer | Offline comparison CLI, exact similarity and projection/clustering baselines | Compare two pulse trains with equal spacing and different levels. Report the shared interval and measured level difference. Change the interval and verify the explanation changes. Report insufficient evidence for unsupported measurements. Evaluate retrieval and projection stability separately. |
-| 5 / v0.4 Observatory | Hosted atlas, private local bundle viewer and first Prism theme page | Explore one collection from a chart to its supporting recordings. Export evidence, import a model reading and resolve its citations against the same snapshot. Exercise private mode with network access disabled after the app loads. |
+| 5 / v0.4 Observatory | Hosted atlas, private local bundle viewer and first Prism theme page | Explore one collection from a chart to its supporting recordings. Export evidence, import a model reading and resolve its citations against the same snapshot. Exercise private mode offline after loading. Use the curator trial below to select the next view or integration. |
 | 6 / v0.5 Resonance | Neural embeddings and multi-view similarity | Compare an approved checkpoint against the acoustic baseline. Show how rankings change when a signal such as timbre is removed. |
 | 7 / v0.6–0.8 | Expand Chronicle, Prism, Lineage and Muse | Evaluate historical and scene evidence, interpretation fidelity and playlist constraints. Compare listener judgments on held-out examples before adopting personalized rankings. |
 | 8 / v0.9–1.0 | Packaging, documentation, security and release | Reproducible web build, tested local installation and reviewed source and software licenses |
@@ -30,6 +30,33 @@ The CLI remains the reproducibility baseline. Desktop packaging can reuse the we
 4. **Bring the reading back.** Import Markdown as an interpretation tied to the snapshot. Use the model’s title and prose. Resolve evidence IDs to native charts and passages, flag unknown references and render imported text safely. Keep the original reading when the listener edits it or requests a second reading with explicitly selected personal context.
 
 A round-trip test should show that importing two different readings of the same pack preserves both interpretations, chart values and evidence links. A reading from another snapshot must be identified before its references can be used.
+
+## What the first prototype must prove
+
+Local AI listening summaries and model-readable collection notes already exist. A [linked collection vault](https://github.com/cpitzi/music-curator) is a practical baseline for export, and [Spotilyze](https://github.com/flaser381/spotilyze) demonstrates optional local interpretation. The open question for Mnemosyne is whether someone can discover a connection, inspect the evidence and use it in work they would publish.
+
+Build one complete example before expanding the atlas. A sentence in a model-generated reading opens a permitted passage or a dated source. The reader can inspect a contrary example, change the artist weighting and attach a correction to that claim. Keep the original draft, its evidence snapshot and the correction available for later review. Test private-to-public export failures as well as mismatched citations.
+
+| Prototype decision | Reference to study | Acceptance check |
+|---|---|---|
+| Preserve measurements, annotations and disagreements independently | [JAMS](https://github.com/marl/jams) | Two annotators can disagree about the same interval while the measured values and both attributions remain intact. |
+| Open an exact passage from a claim | [BBC Peaks.js](https://github.com/bbc/peaks.js) | A citation selects the intended time range on mobile and with a keyboard. Playback respects the destination permissions. |
+| Explain a connection across recordings | [Dunya](https://github.com/MTG/dunya) and [Music Explore](https://github.com/MTG/music-explore) | A curator can distinguish acoustic similarity, a documented credit and scene membership, then see which links survive a change of evidence layer. |
+
+These projects are design references. Record software, model, dataset and sample-media rights by version before adopting a component. Provide an independently runnable CPU demo with original fixtures and a rights manifest for prospective partners.
+
+## Curator trial before wider rollout
+
+The proposed first professional user is an independent label editor or reissue curator preparing a catalog retrospective. Interview five curators about a completed assignment. Seek two partners with 30–100 recordings or excerpts each and explicit permissions for the planned uses. These are recruitment targets. Commercial demand remains unverified.
+
+Compare three ways to prepare an editorial feature: the curator’s usual workflow, a plain Markdown evidence pack interpreted by their chosen model, and the Mnemosyne page with clickable claims, counterexamples and corrections. Use comparable tasks, the same authorized evidence and the same model for both assisted conditions. Rotate task order. Where feasible, ask another editor to assess anonymized drafts for publishability.
+
+| Question | Proposed decision rule |
+|---|---|
+| Does the page save editorial time? | Target a 25% reduction in median hands-on time to an approved draft versus the usual workflow, with equivalent or better editorial quality. Report each partner’s result. |
+| Does the interface add value beyond Markdown? | Count substantive corrections and supported discoveries the editor keeps. If the plain pack performs as well, improve export first and defer additional visualizations. |
+| Can readers trust the published result? | Review each factual claim in the public demo against its evidence. Block publication for materially false attribution or unauthorized disclosure. Evaluate listener recognition separately from factual support. |
+| Is a professional edition worth building? | Seek one paid repeat assignment or signed, scoped paid pilot, then test with a second partner. Record CPU time, hosting transfer, rights preparation and support hours. Pursue an embeddable integration if a partner has a recurring use for it. |
 
 ## Visual coverage as sources become available
 

@@ -13,4 +13,17 @@ Import `LEVEL_SIGNALS` from `research.fixtures.levels` and iterate over each fix
 
 At 8 kHz, three positive unit impulses occur at sample 0, 4000 or 7999. A negative unit impulse at sample 4000 checks polarity. Each has a sum of squared samples of exactly one. The first and last positions expose dropped boundary samples. All eight recipes generate samples in memory without randomness.
 
-Together with the tones, these cover 20 of the 48 planned signals. The [pilot plan](../docs/PILOT_DATASETS.md) also calls for 40 fictional metadata cases.
+## SYN-001 harmonic mixtures and chirps
+
+Import `HARMONIC_MIXTURES` and `CHIRPS` from `research.fixtures.spectral`. Each version 1 recipe generates one second of mono floating-point PCM at both 8000 and 16000 Hz, with zero starting phase and no random seed.
+
+| Recipe | Frequencies | Peak amplitude per component |
+|---|---|---|
+| Octave mixture | 200 and 400 Hz | 0.5 and 0.25 |
+| Odd-harmonic mixture | 200 and 600 Hz | 0.5 and 0.125 |
+| Rising linear chirp | 240 to 1200 Hz | 0.5 |
+| Falling linear chirp | 1200 to 240 Hz | 0.5 |
+
+Chirp endpoints specify the instantaneous frequency at time zero and at the one-second boundary. The final sample occurs one sample period before that boundary.
+
+Including the [gain and clipping fixtures](../docs/PILOT_DATASETS.md), the research suite now covers 36 of 48 planned signals. Eight pulse trains, four seeded noise signals and the 40 fictional metadata cases remain pending.
